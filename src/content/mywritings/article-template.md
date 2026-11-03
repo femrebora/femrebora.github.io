@@ -15,7 +15,6 @@ featured: false
 # references:
 #   - title: Verified reference title
 #     url: https://example.org/source/
-# relatedProjects: [ecegen]
 ---
 
 This file is an authoring template, not an article. Replace all example text and metadata before setting `draft: false`.

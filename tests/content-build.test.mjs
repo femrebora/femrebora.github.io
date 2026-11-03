@@ -14,13 +14,6 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { execFileSync } from 'node:child_process';
 
-const ecegenAuditMarkers = [
-  'Source record',
-  'Reviewed at commit',
-  '49793de',
-  'does not imply a specific job title',
-];
-
 const fixtureCredential = `---
 title: QA fixture certificate
 issuer: Fixture Institute
@@ -178,7 +171,7 @@ python analysis.py --input ${'test_input_'.repeat(18)}
       await writeFile(join(writingDir, 'qa-formatting.md'), published);
       await writeFile(
         join(writingDir, 'qa-newer.mdx'),
-        `---\ntitle: QA MDX fixture\ndescription: Test-only MDX entry\npublishedDate: 2020-02-01\ndraft: false\ncategory: Software\ntags: [QA]\ncanonicalURL: https://example.org/original-mdx/\nrelatedProjects: [ecegen]\nreferences:\n  - title: Astro documentation\n    url: https://docs.astro.build/\n---\n\n## MDX content\n\nA test-only expression: {2 + 2}.\n`,
+        `---\ntitle: QA MDX fixture\ndescription: Test-only MDX entry\npublishedDate: 2020-02-01\ndraft: false\ncategory: Software\ntags: [QA]\ncanonicalURL: https://example.org/original-mdx/\nreferences:\n  - title: Astro documentation\n    url: https://docs.astro.build/\n---\n\n## MDX content\n\nA test-only expression: {2 + 2}.\n`,
       );
       for (const [id, date, featured, title] of [
         ['qa-c', '2021-03-01', false, 'QA c fixture'],
@@ -226,11 +219,6 @@ python analysis.py --input ${'test_input_'.repeat(18)}
       assert.ok(
         turkish.includes('QA Türkçe deneme | F. Emre Bora'),
         'Turkish post title should follow the shared pattern',
-      );
-      assert.deepEqual(
-        ecegenAuditMarkers.filter((phrase) => article.includes(phrase)),
-        [],
-        'the ordinary causation sentence was treated as the ECEGEN audit block',
       );
       const mdx = await readDist('blog/qa-newer/index.html');
       for (const expected of [
@@ -300,15 +288,20 @@ python analysis.py --input ${'test_input_'.repeat(18)}
           !/Selected research|Selected work|At the desk/.test(home),
         'published homepage should contain writing without professional panels',
       );
-      const ecegen = await readDist('work/ecegen/index.html');
-      for (const phrase of ecegenAuditMarkers) {
+      await assert.rejects(access(join(fixture, 'dist/work')));
+      await assert.rejects(
+        access(join(fixture, 'dist/images/ecegen-homepage.webp')),
+      );
+      for (const path of [
+        'index.html',
+        'sitemap-0.xml',
+        'blog/qa-newer/index.html',
+      ]) {
         assert.ok(
-          !ecegen.includes(phrase),
-          `case study still contains ${phrase}`,
+          !(await readDist(path)).includes('/work/'),
+          `${path} links to removed work`,
         );
       }
-      assert.ok(ecegen.includes('Visit website'));
-      assert.ok(ecegen.includes('Source code'));
       const cv = await readDist('cv/index.html');
       assert.ok(
         !cv.includes('Certificates &amp; training'),

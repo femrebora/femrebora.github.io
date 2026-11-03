@@ -12,9 +12,9 @@ Your authoring folder is `src/content/mywritings/`. Copy `article-template.md` t
 4. Set `draft: false` only for approved content. Future publication dates are excluded until a new build after that date; GitHub Pages does not run a scheduler.
 5. Run `npm run verify`.
 
-The schema supports `updatedDate`, `featured`, `heroImage: { src, alt }`, `canonicalURL`, `references: [{ title, url }]`, and `relatedProjects: [project-slug]`. Categories and tags are free-form. `featured: true` selects the homepage lead; the newest featured article wins when several are featured, and the newest eligible article is used when none is featured. Tags create counted topic links and static topic archive pages automatically, plus related-writing matches. No homepage list needs manual editing. The writing index shows a category or topic control only when published articles offer more than one choice. Use `.mdx` when an article needs Astro-compatible component composition (trusted repository authors only: MDX executes build-time code).
+The schema supports `updatedDate`, `featured`, `heroImage: { src, alt }`, `canonicalURL`, and `references: [{ title, url }]`. Categories and tags are free-form. `featured: true` selects the homepage lead; the newest featured article wins when several are featured, and the newest eligible article is used when none is featured. Tags create counted topic links and static topic archive pages automatically, plus related-writing matches. No homepage list needs manual editing. The writing index shows a category or topic control only when published articles offer more than one choice. Use `.mdx` when an article needs Astro-compatible component composition (trusted repository authors only: MDX executes build-time code).
 
-The homepage calls `selectHomepageWriting`: one featured article, or the newest if none is featured, plus at most three other posts. The featured article is not repeated in that short list. `/blog/` keeps the full archive. Writing and published topics are the only homepage content blocks; research and work remain accessible through the masthead. With no published posts it shows one short, honest empty note; do not invent articles or claim articles are in preparation. The RSS feed remains available at `/rss.xml` and through HTML feed discovery, without visible navigation links. The complete archive adds local search across titles, descriptions, and tags; selections combine with category/topic filters and can be shared through the URL. A single article gets search without unnecessary category/topic choices. A zero-article archive has no search controls or empty topics.
+The homepage calls `selectHomepageWriting`: one featured article, or the newest if none is featured, plus at most three other posts. The featured article is not repeated in that short list. `/blog/` keeps the full archive. Writing and published topics are the only homepage content blocks; research remains accessible through the masthead. With no published posts it shows one short, honest empty note; do not invent articles or claim articles are in preparation. The RSS feed remains available at `/rss.xml` and through HTML feed discovery, without visible navigation links. The complete archive adds local search across titles, descriptions, and tags; selections combine with category/topic filters and can be shared through the URL. A single article gets search without unnecessary category/topic choices. A zero-article archive has no search controls or empty topics.
 
 Longer articles (four or more second-/third-level headings) receive a table of contents, and section headings receive small link anchors (a progressive-enhancement script; the headings keep their ids without it). Each code block gets a keyboard-accessible copy control whose button sits outside `<code>`, so the copied text is exact. Reading time is an approximate prose word count at 220 words per minute.
 
@@ -43,16 +43,15 @@ The editable card is `assets/social-card.svg`; keep its address at `femrebora.co
 node --input-type=module -e "import sharp from 'sharp'; await sharp('assets/social-card.svg').png().toFile('public/social-card.png');"
 ```
 
-## Add research, projects, credentials, and notes
+## Add research, credentials, and notes
 
 Each addition is **one Markdown file** in its collection. Copy the collection's template, replace every field, set `draft: false`, run `npm run verify`.
 
 - **Research:** copy `src/content/research/research-template.md` (or use the published thesis entry as a model). `kind`, `status`, `order` are required; `institution`, `period`, `role`, `question`, `contribution`, `methods`, `outputs`, `links`, `relatedWriting`, `image`, and `tags` are optional but supported — the research index and detail page render them when present. `relatedWriting` takes writing slugs and renders a "Related writing" list on the research page. Keep screen-derived candidates framed as unvalidated.
-- **Work:** copy `src/content/projects/project-template.md`. Include stack, category, description, links, and a narrow `contribution` grounded in owner-approved facts. Optional `year`, `status`, and `role` render in the record header and detail page. Keep commit-level file inventories and deployment caveats in `docs/`, not on the rendered page. The ECEGEN evidence is in [ecegen-source-record.md](ecegen-source-record.md); do not copy that inventory, a reviewed-at commit, or an authorship disclaimer back into the case study.
 - **Credentials:** copy `src/content/credentials/credential-template.md`. `title`, `issuer`, and `date` are required and must be owner-supplied. Optional `category` (certificate/training/award/workshop/professional), `credentialId`, `credentialUrl`, `image: { src, alt }`, `description`, and body text. Until a published entry exists, omit the section on `/cv/` and `/about/`; `/credentials/` stays available with one neutral sentence and a link to the CV. Use only owner-supplied, sanitized previews. Do not write public copy about documents being approved, sanitized, or unverified.
 - **Notes:** copy the draft in `src/content/notes/`. Original observations use `kind: thought`; sourced quotations require `kind: quotation`, `author`, `source: { title, url }`, and `locator` (page/section). Only published featured notes render ("From the reading desk" on `/research/`). The site launches without an invented personal observation.
 - **Timeline:** each entry in `experience` and `education` in `src/data/profile.ts` needs `id`, `short` (the compact timeline name), `start` and `end` as `YYYY-MM` (omit `end` while ongoing), and `track`. Keep them consistent with the displayed `period`. About shows the time axis and a short entry for each period; put full descriptions on the CV.
-- **CV and background:** edit `src/data/profile.ts`; `/cv/` is generated from it, so a single edit updates both the page and the printable HTML CV. The homepage omits employment and education panels. Education, employment, tools, languages, email, and LinkedIn are populated from the owner-supplied September 2026 CV. The public copy at `public/cv/furkan-emre-bora-cv.pdf` has the telephone number and telephone links removed. Replace it with an appropriately sanitized copy when updating the CV; keep `profile.cv` in sync. Report any website/PDF discrepancy rather than changing the PDF silently.
+- **CV and background:** edit `src/data/profile.ts`; `/cv/` is generated from it, so a single edit updates both the page and the printable HTML CV. The homepage omits employment and education panels. Education, employment, tools, languages, email, and LinkedIn are populated from the owner-supplied CV and subsequent owner updates. Keep the current role in `experience` accurate; its title and institution also drive the CV heading and Person structured data. The public copy at `public/cv/furkan-emre-bora-cv.pdf` has the telephone number and telephone links removed. Replace it with an appropriately sanitized copy when updating the CV; keep `profile.cv` in sync. Report any website/PDF discrepancy rather than changing the PDF silently.
 - **Contact:** set `profile.github`, `profile.linkedin`, `profile.medium`, and `profile.email` to confirmed public values. `profile.cvPage`, `profile.rss`, and `profile.cv` hold the CV page, feed, and PDF paths. Empty values are never turned into fabricated links.
 
 See [the content backlog](CONTENT-TODO.md) for missing owner-supplied material.
@@ -71,7 +70,37 @@ The site is configured for the **root** of `https://femrebora.com`, with no repo
 
 `.github/workflows/deploy.yml` follows the official Astro GitHub Pages approach, running `npm run verify` before uploading. Pull requests build and verify only. Pushes to `main` and manual workflow runs on `main` can deploy through the `github-pages` environment; environment protection rules may require approval.
 
-### Manual domain and search actions
+## Cloudflare with Wrangler
+
+[wrangler.jsonc](../wrangler.jsonc) configures `femrebora-personal-site` as a static Cloudflare Worker. It uploads only the generated `dist/` directory and serves `404.html` with a 404 status for unknown routes. Astro remains a static site; no Cloudflare adapter or application server is needed. The configuration follows [Cloudflare's Astro static-site guide](https://developers.cloudflare.com/workers/framework-guides/web-apps/astro/).
+
+Use Node.js 24 and install dependencies with `npm ci`, then authenticate once:
+
+```sh
+npx wrangler login
+npx wrangler whoami
+```
+
+Approve the Cloudflare login in your browser. Wrangler keeps credentials in your local user configuration. Never add a token to `wrangler.jsonc` or commit one. If multiple accounts are listed, select the intended account with the `CLOUDFLARE_ACCOUNT_ID` environment variable before running remote commands.
+
+```sh
+npm run cloudflare:check
+npm run cloudflare:dev
+```
+
+`cloudflare:check` runs the existing formatting, type, test, build, and generated-site checks, then a Wrangler deployment dry run without uploading. `cloudflare:dev` builds the site and serves it in Cloudflare's local runtime, normally at `http://localhost:8787`.
+
+To publish the verified static build:
+
+```sh
+npm run cloudflare:deploy
+```
+
+This runs the site checks again and publishes to the account's `workers.dev` subdomain. Review that URL before connecting a custom domain. The Wrangler configuration has no custom-domain routes; switching `femrebora.com` from GitHub Pages is a separate hosting change. The existing GitHub Pages workflow continues to handle pushes to `main`.
+
+Open the [Cloudflare dashboard](https://dash.cloudflare.com/) for domain DNS, SSL/TLS, caching, and other zone settings. Wrangler manages Worker deployments and configuration; general domain settings use the dashboard or the Cloudflare API.
+
+## Manual domain and search actions
 
 These are hosting/account tasks, separate from source changes. No Cloudflare, GitHub Pages, or Search Console settings were changed during the redesign.
 

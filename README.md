@@ -1,8 +1,8 @@
 # F. Emre Bora — personal website
 
-Source for [femrebora.com](https://femrebora.com) (repository: [femrebora.github.io](https://github.com/femrebora/femrebora.github.io)), the personal site of F. Emre Bora, a bioinformatician working across clinical genomics, cancer functional genomics, and computational biology.
+Source for [femrebora.com](https://femrebora.com) (repository: [femrebora.github.io](https://github.com/femrebora/femrebora.github.io)), the personal site of F. Emre Bora, co-founder and bioinformatics engineer at Phegenix, with a background in clinical genomics, cancer functional genomics, and computational biology.
 
-The site is a small research journal: a homepage dedicated to writing, plus dedicated pages for research, writing, selected work, background, CV, and credentials. It is a static site with no backend, no analytics, and no third-party requests.
+The site is a small research journal: a homepage dedicated to writing, plus dedicated pages for research, writing, background, CV, and credentials. It is a static site with no backend, no analytics, and no third-party requests.
 
 ## Pages
 
@@ -11,18 +11,17 @@ The site is a small research journal: a homepage dedicated to writing, plus dedi
 | `/`             | Compact writing introduction, featured/latest articles, and published topics                                                            |
 | `/research/`    | Research interests, research records with institution/period/method metadata, methods, and the thesis case study                        |
 | `/blog/`        | Writing archive with local search, category/topic filters, static topic links                                                           |
-| `/work/`        | Selected work, including the ECEGEN website case study                                                                                  |
 | `/about/`       | Narrative, education and experience, the career timeline, skills, and languages                                                         |
 | `/cv/`          | A printable HTML CV built from shared data, with a link to the sanitized PDF                                                            |
 | `/credentials/` | Certificates and training. A short note and a link to the CV until an entry exists; the empty section is left off the CV and About page |
 
-Research and project detail pages keep their existing paths (`/research/trail-resistance/`, `/work/ecegen/`), and the homepage keeps `#blog` on writing. Legacy `#research`, `#background`, `#work`, and `#contact` targets now belong to their masthead links.
+The research detail page keeps its existing path (`/research/trail-resistance/`), and the homepage keeps `#blog` on writing. Legacy `#research`, `#background`, and `#contact` targets now belong to their masthead links.
 
 ## Built with
 
 - [Astro](https://astro.build) 7 with strict TypeScript, generating static HTML
 - A tokenized custom-CSS system under `src/styles/` (no utility framework)
-- Astro Content Collections for Markdown and MDX — writing, research, projects, credentials, notes — with schemas checked at build time
+- Astro Content Collections for Markdown and MDX — writing, research, credentials, notes — with schemas checked at build time
 - Self-hosted Newsreader (display and reading) and DM Sans (interface), latin and latin-ext for Turkish
 - Native cross-document View Transitions for continuous-feeling navigation (CSS only, reduced-motion aware)
 - GitHub Actions for verification and deployment to GitHub Pages
@@ -31,7 +30,7 @@ Client-side JavaScript is limited to the theme switch, local archive search and 
 
 ## Design
 
-A warm editorial "contemporary research journal": neutral warm off-white and charcoal ink, small sage-green accents, Newsreader headings and DM Sans interface text. Light is the default; the optional charcoal dark theme and explicit theme selections are retained. The two-row masthead combines identity, Writing, Research, Work, About, CV, and theme control with visible GitHub, LinkedIn, Medium, and Email links. Small screens use a native disclosure for primary navigation while professional links stay visible. Motion is limited to short hover feedback, a subtle timeline entrance, and native view transitions, and is switched off for visitors who prefer reduced motion. See [the design note](docs/DESIGN.md).
+A warm editorial "contemporary research journal": neutral warm off-white and charcoal ink, small sage-green accents, Newsreader headings and DM Sans interface text. Light is the default; the optional charcoal dark theme and explicit theme selections are retained. The two-row masthead combines identity, Writing, Research, About, CV, and theme control with visible GitHub, LinkedIn, Medium, and Email links. Small screens use a native disclosure for primary navigation while professional links stay visible. Motion is limited to short hover feedback, a subtle timeline entrance, and native view transitions, and is switched off for visitors who prefer reduced motion. See [the design note](docs/DESIGN.md).
 
 ## Run it locally
 
@@ -58,6 +57,18 @@ npx playwright install chromium
 npm run test:browser
 ```
 
+### Cloudflare with Wrangler
+
+Wrangler is installed as a development dependency. The static build can also be served on Cloudflare Workers using [wrangler.jsonc](wrangler.jsonc), including the site's custom 404 page. See [the Cloudflare instructions](docs/MAINTAINING.md#cloudflare-with-wrangler) for login, local preview, deployment checks, and publishing.
+
+```sh
+npx wrangler login
+npx wrangler whoami
+npm run cloudflare:check   # verify the site and validate a deployment locally
+npm run cloudflare:dev     # build and preview with Cloudflare's local runtime
+npm run cloudflare:deploy  # verify, build, and publish to workers.dev
+```
+
 ## Project structure
 
 ```text
@@ -66,7 +77,6 @@ src/
   content/
     mywritings/  Your weekly blogs and articles in Markdown/MDX, with a template and guide
     research/    Research entries
-    projects/    Selected work
     credentials/ Certificates and training
     notes/       Research notes
   data/          Profile, experience, education, skills, and languages

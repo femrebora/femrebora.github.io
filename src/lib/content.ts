@@ -13,10 +13,6 @@ export const getResearch = async () =>
   (await getCollection('research', isPublished)).sort(
     (a, b) => a.data.order - b.data.order,
   );
-export const getProjects = async () =>
-  (await getCollection('projects', isPublished)).sort(
-    (a, b) => a.data.order - b.data.order,
-  );
 export const getNotes = async () => getCollection('notes', isPublished);
 export const getCredentials = async () =>
   (await getCollection('credentials', isPublished)).sort((a, b) =>

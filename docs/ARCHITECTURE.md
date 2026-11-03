@@ -2,9 +2,9 @@
 
 ## Rendering and routing
 
-Astro builds static HTML: the homepage at `/`; indexes at `/research/`, `/work/`, `/blog/`, `/about/`, `/cv/`, and `/credentials/`; detail pages under `/research/` and `/work/` plus `/blog/[slug]/`; static topic archives under `/blog/topics/[topic]/`; and a standalone `404.html` for GitHub Pages. There are no server endpoints at runtime: `rss.xml.ts` executes at build time. Trailing slashes match directory-based static hosting.
+Astro builds static HTML: the homepage at `/`; indexes at `/research/`, `/blog/`, `/about/`, `/cv/`, and `/credentials/`; detail pages under `/research/` plus `/blog/[slug]/`; static topic archives under `/blog/topics/[topic]/`; and a standalone `404.html` for GitHub Pages. There are no server endpoints at runtime: `rss.xml.ts` executes at build time. Trailing slashes match directory-based static hosting.
 
-The homepage contains writing and published topics only, with a compact introduction. `#blog` targets the writing section; legacy `#research`, `#background`, `#work`, and `#contact` targets now belong to the corresponding masthead links on the homepage. Research, work, About, and CV remain separate pages. `/blog/` is the canonical writing index; the navigation label is "Writing". Research and project detail routes keep their existing paths.
+The homepage contains writing and published topics only, with a compact introduction. `#blog` targets the writing section; legacy `#research`, `#background`, and `#contact` targets now belong to the corresponding masthead links on the homepage. Research, About, and CV remain separate pages. `/blog/` is the canonical writing index; the navigation label is "Writing". Research detail routes keep their existing paths.
 
 The official sitemap integration receives only generated routes. All detail routes use the same content helpers as their indexes. `isPublished` rejects drafts and future-dated writing before routing or rendering. New content is visible only after a build. The production origin is `https://femrebora.com`; the GitHub repository name stays unchanged.
 
@@ -14,21 +14,20 @@ The `writing` collection loads Markdown/MDX from `src/content/mywritings/`. Its 
 
 | Collection  | Purpose                                    | Notable fields                                                                                                         |
 | ----------- | ------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------- |
-| writing     | Articles and essays                        | publishedDate, updatedDate, category, language, heroImage, canonicalURL, references, relatedProjects                   |
+| writing     | Articles and essays                        | publishedDate, updatedDate, category, language, heroImage, canonicalURL, references                                    |
 | research    | Research contexts and outputs              | kind, status, institution, period, methods, links, order, role, question, contribution, outputs, relatedWriting, image |
-| projects    | Selected technical work                    | category, year, status, role, stack, website, repository, order, contribution, image                                   |
 | credentials | Certificates, training, awards, workshops  | issuer, date, category, credentialId, credentialUrl, image, description                                                |
 | notes       | Original observations / sourced quotations | discriminated kind; quotations require author, source, locator                                                         |
 
-Every collection has title, description, `draft` (defaults to `true`), `featured`, and `tags`. Schemas run at build time. Dates use UTC when rendered; updated dates cannot precede publication dates; hero images require nonempty alt text. Writing entries carry `language` (`en`/`tr`) used for the document `lang`. Draft templates exist for writing, research, projects, and credentials: copy one, replace every field, set `draft: false`.
+Every collection has title, description, `draft` (defaults to `true`), `featured`, and `tags`. Schemas run at build time. Dates use UTC when rendered; updated dates cannot precede publication dates; hero images require nonempty alt text. Writing entries carry `language` (`en`/`tr`) used for the document `lang`. Draft templates exist for writing, research, and credentials: copy one, replace every field, set `draft: false`.
 
 `src/data/profile.ts` keeps personal data separate from presentation: identity, tagline, biography, contact links, experience and education timeline entries (with `start`/`end` months that drive the GenomeTrack), capabilities, languages. The Erasmus period is identified as exchange study, never as a second degree. Credentials live in the credentials collection and stay unpublished until owner-supplied issuer and date details exist; an empty output omits the section on the CV and About page. Nothing factual is invented anywhere.
 
-The research entry reflects owner-supplied context. Its `question` and `contribution` restate the thesis aim and the documented analysis work; the pages keep the distinction between candidate prioritization and experimental validation. The ECEGEN case study describes the website, a narrow supported contribution, and the technology; the commit-level inventory stays in `docs/ecegen-source-record.md` and must not be rendered.
+The research entry reflects owner-supplied context. Its `question` and `contribution` restate the thesis aim and the documented analysis work; the pages keep the distinction between candidate prioritization and experimental validation.
 
 ## Presentation
 
-`BaseLayout` owns the document, metadata, JSON-LD, masthead, footer, and pre-paint theme selection. Reusable primitives (`PageHeader`, `FeatureSection`, `MetadataList`, `TagList`, `ContactList`, `BackLink`) give indexes and detail pages one consistent structure; content-pattern components (`WritingList`, `WritingTopics`, `ProjectRecord`, `ProjectPreview`, `MethodSchematic`, `GenomeTrack`, `ProfilePhoto`, `Icon`, `ResearchNotes`) render specific data shapes. Route templates compose these and render Markdown through Astro's `render()`.
+`BaseLayout` owns the document, metadata, JSON-LD, masthead, footer, and pre-paint theme selection. Reusable primitives (`PageHeader`, `FeatureSection`, `MetadataList`, `TagList`, `ContactList`, `BackLink`) give indexes and detail pages one consistent structure; content-pattern components (`WritingList`, `WritingTopics`, `MethodSchematic`, `GenomeTrack`, `ProfilePhoto`, `Icon`, `ResearchNotes`) render specific data shapes. Route templates compose these and render Markdown through Astro's `render()`.
 
 ### CSS architecture
 
@@ -48,7 +47,6 @@ src/styles/
     header.css        masthead, navigation, disclosure menu, theme control
     home.css          compact introduction and writing-only publication column
     writing.css       archive, featured/latest lists, topics, search/filters, reading layout, TOC
-    work.css          project records and previews
     about.css         narrative, milestones, interest lists, notes
     credentials.css   credential records
     cv.css            CV page
@@ -76,7 +74,7 @@ The archive's generated `<li>` elements carry escaped title/summary/tag search t
 
 ## Accessibility, metadata, and deployment
 
-Semantic landmarks, one h1 per page, visible focus, a skip link, current-page navigation, accessible controls, reduced-motion overrides, and print styles are shared. Pages carry canonical URLs, descriptions, OpenGraph/Twitter metadata, and a local 1200×630 PNG social preview. Articles add BlogPosting data, document language, and published/updated timestamps; external syndicated canonical URLs are preserved. The social card is rendered from `assets/social-card.svg`, whose visible address matches the production origin. Person metadata contains only the supplied name and confirmed links. No visitor request goes to external font, analytics, or application services.
+Semantic landmarks, one h1 per page, visible focus, a skip link, current-page navigation, accessible controls, reduced-motion overrides, and print styles are shared. Pages carry canonical URLs, descriptions, OpenGraph/Twitter metadata, and a local 1200×630 PNG social preview. Articles add BlogPosting data, document language, and published/updated timestamps; external syndicated canonical URLs are preserved. The social card is rendered from `assets/social-card.svg`, whose visible address matches the production origin. Person metadata contains the supplied name, confirmed public links, and the current job title and organization derived from the experience data. No visitor request goes to external font, analytics, or application services.
 
 Only `dist/` is uploaded by the Astro GitHub Action. PRs validate; authorized main-branch pushes deploy. Node 24 and the lockfile make installations repeatable.
 

@@ -4,8 +4,8 @@
   <text x="100" y="98" font-family="sans-serif" font-size="15" letter-spacing="4" fill="#496842">BIOINFORMATICS / COMPUTATIONAL BIOLOGY</text>
   <text x="98" y="250" font-family="Georgia, serif" font-size="96" font-weight="600" letter-spacing="-2" fill="#292E2B">F. Emre Bora</text>
   <text x="104" y="312" font-family="sans-serif" font-size="26" fill="#49514c">Genetics · Bioinformatics · Computational Biology</text>
-  <text x="104" y="378" font-family="sans-serif" font-size="20" fill="#636a65">Research in clinical genomics and cancer functional genomics,</text>
-  <text x="104" y="408" font-family="sans-serif" font-size="20" fill="#636a65">with the software that supports reproducible analysis.</text>
+  <text x="104" y="378" font-family="sans-serif" font-size="20" fill="#636a65">Co-founder and bioinformatics engineer at Phegenix.</text>
+  <text x="104" y="408" font-family="sans-serif" font-size="20" fill="#636a65">Writing on genomics, computation, and research software.</text>
   <g>
     <rect x="800" y="180" width="328" height="1" fill="#DEDED5"/>
     <rect x="800" y="250" width="328" height="1" fill="#DEDED5"/>
@@ -18,5 +18,5 @@
     <rect x="812" y="406" width="120" height="7" rx="3" fill="#BFC4B8"/>
   </g>
   <text x="100" y="566" font-family="monospace" font-size="15" fill="#636a65">femrebora.com</text>
-  <text x="1128" y="566" text-anchor="end" font-family="sans-serif" font-size="13" letter-spacing="3" fill="#636a65">RESEARCH / WRITING / WORK</text>
+  <text x="1128" y="566" text-anchor="end" font-family="sans-serif" font-size="13" letter-spacing="3" fill="#636a65">RESEARCH / WRITING</text>
 </svg>

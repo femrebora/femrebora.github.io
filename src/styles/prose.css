@@ -1,5 +1,5 @@
-/* Long-form reading: .prose is the shared article surface for writing,
-   research, and work detail pages. 66ch measure in Newsreader. */
+/* Long-form reading: .prose is the shared article surface for writing
+   and research detail pages. 66ch measure in Newsreader. */
 
 .prose {
   max-width: var(--prose-measure);

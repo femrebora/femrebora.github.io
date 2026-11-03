@@ -13,7 +13,7 @@ const TRACKS: { id: TrackId; label: string }[] = [
   { id: 'work', label: 'Clinical & industry' },
 ];
 
-const NARROWEST_LANE_PX_PER_PERCENT = 5.4;
+const NARROWEST_LANE_PX_PER_PERCENT = 5.1;
 const LABEL_PX_PER_CHAR = 7.5;
 
 /** Months since year 0 for a YYYY-MM string. */
@@ -36,9 +36,9 @@ const years = Array.from(
   { length: lastYear - firstYear },
   (_, index) => firstYear + index,
 );
-const tracks = TRACKS.map((track) => ({
-  ...track,
-  features: entries
+const tracks = TRACKS.map((track) => {
+  const rows: [number, number][][] = [];
+  const features = entries
     .filter((entry) => entry.track === track.id)
     .map((entry) => {
       const start = toMonths(entry.start);
@@ -51,16 +51,36 @@ const tracks = TRACKS.map((track) => ({
       const fits = (text: string) =>
         text.length * LABEL_PX_PER_CHAR + 18 < room;
       const inside = fits(entry.title) || fits(entry.short);
+      const text = fits(entry.title) ? entry.title : entry.short;
+      const placement = inside ? 'inside' : left > 60 ? 'before' : 'after';
+      const labelWidth =
+        (text.length * LABEL_PX_PER_CHAR + 18) / NARROWEST_LANE_PX_PER_PERCENT;
+      const barWidth = Math.max(width, 12 / NARROWEST_LANE_PX_PER_PERCENT);
+      const occupiedStart = placement === 'before' ? left - labelWidth : left;
+      const occupiedEnd =
+        left + barWidth + (placement === 'after' ? labelWidth : 0);
+      // Nearby roles can overlap in time; give their bars and labels room.
+      let row = 0;
+      while (
+        rows[row]?.some(
+          ([start, end]) => occupiedStart < end + 1 && occupiedEnd + 1 > start,
+        )
+      ) {
+        row++;
+      }
+      (rows[row] ??= []).push([occupiedStart, occupiedEnd]);
       return {
         entry,
         ongoing: !entry.end,
         left,
         width,
-        text: fits(entry.title) ? entry.title : entry.short,
-        placement: inside ? 'inside' : left > 60 ? 'before' : 'after',
+        text,
+        placement,
+        row,
       };
-    }),
-})).filter((track) => track.features.length > 0);
+    });
+  return { ...track, features, rows: rows.length };
+}).filter((track) => track.features.length > 0);
 let order = 0;
 ---
 
@@ -87,9 +107,9 @@ let order = 0;
       {tracks.map((track) => (
         <div class="track-row">
           <span class="track-name">{track.label}</span>
-          <div class="track-lane">
+          <div class="track-lane" style={`--track-rows:${track.rows}`}>
             {track.features.map(
-              ({ entry, ongoing, left, width, text, placement }) => (
+              ({ entry, ongoing, left, width, text, placement, row }) => (
                 <a
                   class:list={[
                     'track-feature',
@@ -99,7 +119,7 @@ let order = 0;
                   href={`#${entry.id}`}
                   data-entry={entry.id}
                   data-readout={`${entry.title} · ${entry.institution} · ${entry.period}`}
-                  style={`left:${left.toFixed(3)}%;width:${width.toFixed(3)}%;--i:${order++}`}
+                  style={`left:${left.toFixed(3)}%;width:${width.toFixed(3)}%;--row:${row};--i:${order++}`}
                 >
                   <span class="track-feature-label">{text}</span>
                   <span class="sr-only">
@@ -170,7 +190,7 @@ let order = 0;
   }
   .track-lane {
     position: relative;
-    height: 46px;
+    height: calc(var(--track-rows, 1) * 46px);
     border-left: 1px solid var(--rule-strong);
   }
   .track-axis .track-lane {
@@ -191,7 +211,7 @@ let order = 0;
   }
   .track-feature {
     position: absolute;
-    top: 8px;
+    top: calc(8px + var(--row, 0) * 46px);
     height: 30px;
     min-width: 12px;
     display: flex;

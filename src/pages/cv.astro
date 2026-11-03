@@ -4,6 +4,7 @@ import ContactList from '../components/ContactList.astro';
 import Icon from '../components/Icon.astro';
 import {
   profile,
+  currentRole,
   experience,
   education,
   capabilities,
@@ -16,12 +17,18 @@ const credentials = await getCredentials();
 
 <BaseLayout
   title="Curriculum vitae"
-  description="Curriculum vitae of F. Emre Bora: education, professional and research experience, technical skills, and languages."
+  description={`Curriculum vitae of ${profile.name}: ${profile.introduction}`}
 >
   <div class="cv">
     <header class="cv-header">
       <h1>{profile.fullName}</h1>
-      <p class="cv-title">{profile.fields}</p>
+      <p class="cv-title">
+        {currentRole
+          ? [currentRole.title, currentRole.institution]
+              .filter(Boolean)
+              .join(' · ')
+          : profile.fields}
+      </p>
       <ContactList variant="plain" showCv={false} />
       <div class="cv-actions">
         <a class="button" href={profile.cv} download>

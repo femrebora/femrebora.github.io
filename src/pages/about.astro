@@ -16,7 +16,7 @@ const credentials = await getCredentials();
 
 <BaseLayout
   title="About"
-  description="About F. Emre Bora: genetics, bioinformatics, computational research, education, and selected technical work."
+  description={`About ${profile.name}: ${profile.introduction}`}
 >
   <PageHeader label="About" title={profile.fullName} lede={profile.fields} />
 

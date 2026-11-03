@@ -2,7 +2,7 @@
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { profile } from '../data/profile';
+import { profile, currentRole } from '../data/profile';
 interface Props {
   title?: string;
   description?: string;
@@ -18,7 +18,7 @@ const {
   canonicalURL,
   image = {
     src: '/social-card.png',
-    alt: 'F. Emre Bora: Genetics, Bioinformatics, Computational Biology',
+    alt: `${profile.name}: ${profile.tagline}`,
   },
   article,
   noindex = false,
@@ -36,6 +36,15 @@ const person = {
   alternateName: profile.name,
   url: Astro.site?.href,
   sameAs: [profile.github, profile.linkedin, profile.medium].filter(Boolean),
+  ...(currentRole && {
+    jobTitle: currentRole.title,
+    ...(currentRole.institution && {
+      worksFor: {
+        '@type': 'Organization',
+        name: currentRole.institution,
+      },
+    }),
+  }),
 };
 const structured = {
   '@context': 'https://schema.org',

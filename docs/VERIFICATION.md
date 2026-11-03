@@ -1,5 +1,21 @@
 # Verification record
 
+## Work removal and Phegenix profile update: 3 November 2026
+
+Removed the Work navigation item, index and detail routes, project collection, ECEGEN case study, screenshot, unused components and styles, and article-to-project links. The homepage, header, About/CV descriptions, RSS, social preview, and Person structured data now reflect the owner-confirmed Phegenix role: Co-Founder / Bioinformatics Engineer, October 2026 to present. Ecegen is March to October 2026 and its duties use past tense. The career timeline places overlapping roles and labels on separate rows.
+
+Regenerated the three-page public CV from the existing CV source and templates with the telephone field removed. Confirmed the new role and dates, former-role wording, absence of telephone links and embedded attachments, and reviewed the PDF and website screenshots. The separate source repository was not edited.
+
+`npm run verify` passed formatting, Astro check with no diagnostics, all nine Node tests, the eight-page production build, and 148 local link/asset/anchor checks. All 20 Playwright tests passed, including both themes, accessibility, responsive layouts, keyboard use, downloads, and no-JavaScript navigation. Checked the current job title and Phegenix organization in structured data on every generated page. The existing Cloudflare configuration also passed `wrangler deploy --dry-run`. The owner authorized committing, pushing, and publishing these changes.
+
+## Cloudflare Wrangler setup and deployment: 18 October 2026
+
+Installed Wrangler 4.151.1 as a development dependency and verified the existing OAuth login. Added `wrangler.jsonc` for a static `femrebora-personal-site` Worker serving `dist/` with the custom 404 page, plus `cloudflare:dev`, `cloudflare:check`, and `cloudflare:deploy` scripts. Wrangler's local output is ignored by Git and Prettier. Login, preview, deployment, and domain-setting instructions are in the README and maintenance guide.
+
+`npm run cloudflare:check` passed formatting, Astro diagnostics (44 files, no errors, warnings, or hints), all 10 Node tests, the 10-page production build, all 206 generated link/asset/anchor checks, and the Wrangler deployment dry run. HTTP checks against the local Cloudflare runtime passed for all nine public page routes, RSS, sitemap, robots, and an unknown route serving the custom page with HTTP 404.
+
+Published the verified build at [femrebora-personal-site.phegenix-website.workers.dev](https://femrebora-personal-site.phegenix-website.workers.dev), version `ce136a36-862f-48a2-98a2-f0b8e3d518be`. The same 13 HTTP checks passed remotely, including the homepage title and canonical URL and the custom 404's noindex directive. Opened the existing `femrebora.com` zone's DNS settings in the desktop browser. No custom-domain route was assigned to this Worker; the existing domain DNS and GitHub Pages workflow were left as configured. No commit or push was performed.
+
 ## Local commit validation: 8 October 2026
 
 The owner authorized a local commit using the configured Furkan Emre Bora author and committer identity, without assistant attribution. Before committing, `npm run verify` passed formatting, Astro check (45 files, no diagnostics), all 10 Node tests, the 10-page production build, and verification of 206 local links/assets/anchors plus metadata, sitemap, feed, and draft exclusion. `npm run test:browser` passed all 10 Node tests and all 20 Playwright tests in 40.6 seconds. The separate ECEGEN content edits and website-reference notes remain outside this commit's scope. No remote push, deployment, or account-setting change was performed.

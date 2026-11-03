@@ -5,7 +5,6 @@ import BackLink from '../../components/BackLink.astro';
 import Icon from '../../components/Icon.astro';
 import {
   getWriting,
-  getProjects,
   formatDate,
   readingTime,
   getWritingTopics,
@@ -39,9 +38,6 @@ const relatedPosts = allPosts
       post.data.tags.some((tag) => entry.data.tags.includes(tag)),
   )
   .slice(0, 3);
-const relatedProjects = (await getProjects()).filter((project) =>
-  entry.data.relatedProjects.includes(project.id),
-);
 ---
 
 <BaseLayout
@@ -128,7 +124,7 @@ const relatedProjects = (await getProjects()).filter((project) =>
             ))}
           </nav>
         )}
-        {(relatedPosts.length > 0 || relatedProjects.length > 0) && (
+        {relatedPosts.length > 0 && (
           <aside class="article-related">
             <h2>Related reading</h2>
             <ul>
@@ -136,13 +132,6 @@ const relatedProjects = (await getProjects()).filter((project) =>
                 <li>
                   <a class="link-arrow" href={`/blog/${post.id}/`}>
                     {post.data.title} <Icon name="arrow-right" />
-                  </a>
-                </li>
-              ))}
-              {relatedProjects.map((project) => (
-                <li>
-                  <a class="link-arrow" href={`/work/${project.id}/`}>
-                    {project.data.title} <Icon name="arrow-right" />
                   </a>
                 </li>
               ))}

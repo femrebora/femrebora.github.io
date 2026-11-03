@@ -6,8 +6,7 @@ import { profile } from '../data/profile';
 export async function GET(context: APIContext) {
   return rss({
     title: `Writing | ${profile.name}`,
-    description:
-      'Notes and essays on bioinformatics, genomics, research, and scientific computing.',
+    description: profile.writingIntroduction,
     site: context.site!,
     items: (await getWriting()).map((post) => ({
       title: post.data.title,

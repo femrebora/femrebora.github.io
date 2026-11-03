@@ -1,6 +1,6 @@
 # Design note
 
-The site is a warm editorial personal publication, framed as a research notebook: a personal home for writing, research, selected work, and a CV that reads as a researcher's publication, not a developer portfolio or startup page. It should feel like the personal site of a scientist who also builds software.
+The site is a warm editorial personal publication, framed as a research notebook: a personal home for writing, research, and a CV that reads as a researcher's publication, not a developer portfolio or startup page. It should feel like the personal site of a scientist who also builds software.
 
 ## Visual system
 
@@ -10,14 +10,14 @@ Tokens live in `src/styles/tokens.css`; see [Architecture](ARCHITECTURE.md) for 
 - **Accent** — muted sage green `#496842` (`--accent`), with `--accent-hover` and a tinted `--accent-soft` for small state highlights. Used for links, labels, and the current-page marker. The page background has no green or pink wash. The favicon and social preview share the palette.
 - **Default and dark theme** — new visitors see light regardless of device preference. The optional dark theme uses charcoal surfaces (`#1C1F1D`, `#252926`), light sage `#B4CF9B`, and its own code background. Explicit selections persist where storage is available; without JavaScript the page stays light. Both themes are contrast-checked by tests.
 - **Type** — Newsreader (variable) for expressive headings, ledes, and long-form reading; DM Sans (variable) for navigation, labels, meta, and interface text; system monospace for code. Self-hosted, latin + latin-ext so Turkish renders correctly.
-- **Layout**: a centered fluid site column (`--wrap: 1080px`). The homepage has an 880px writing column with a compact introduction, one featured/latest article, up to three other articles, and topic discovery. Research, work, biography, contact panels, and marginal notes are omitted from the homepage; their dedicated pages remain in the masthead. Index pages compose `PageHeader` + `FeatureSection`s with a pinned label column; detail pages use records and metadata grids. Articles read at a 66-character measure (`--prose-measure`) at 20px with a 1.75 line height.
+- **Layout**: a centered fluid site column (`--wrap: 1080px`). The homepage has an 880px writing column with a compact introduction, one featured/latest article, up to three other articles, and topic discovery. Research, biography, contact panels, and marginal notes are omitted from the homepage; their dedicated pages remain in the masthead. Index pages compose `PageHeader` + `FeatureSection`s with a pinned label column; detail pages use records and metadata grids. Articles read at a 66-character measure (`--prose-measure`) at 20px with a 1.75 line height.
 - **Editorial structure**: a double hairline closes the introduction; serif titles, ruled lists, and a quiet tinted writing empty state establish hierarchy. Featured writing has a larger title and summary, with a separate latest list. No article image is required.
 - **Space and depth** — quiet borders carry the structure; shadows exist only as tokens (`--shadow`, `--shadow-raised`) for genuinely floating surfaces (the mobile menu). Radii stay small (4–8px): this is print-inspired, not app-like.
 - **Scientific voice without cliché** — the genome-browser career track, the method schematic, and record/figure conventions supply the scientific register. No molecules, particles, gradients, or dashboard chrome.
 
 ## Navigation and discovery
 
-The masthead has two compact rows. The first holds identity, Writing first in the navigation, Research, Work, About, CV, and the theme control. The second holds a small notebook description and named GitHub, LinkedIn, Medium, and Email icons. Below 800px the native menu contains the five primary destinations; the four professional links remain visible in a separate row with 44px targets. Destinations come from `profile.ts`.
+The masthead has two compact rows. The first holds identity, Writing first in the navigation, Research, About, CV, and the theme control. The second holds a small notebook description and named GitHub, LinkedIn, Medium, and Email icons. Below 800px the native menu contains the four primary destinations; the four professional links remain visible in a separate row with 44px targets. Primary destinations are defined in `Header.astro`; professional links come from `profile.ts`.
 
 The homepage promotes one featured article, otherwise the newest, with up to three other recent articles. Topic links use real published counts and lead to static lists of matching posts. Empty writing is one honest note with no preparation claims or fabricated article cards.
 
@@ -32,12 +32,12 @@ Public prose and interface copy never uses em dashes, en dashes, or double-hyphe
 ## Motion
 
 - **Navigation** uses native cross-document View Transitions: the masthead and wordmark are stable named elements; `main` enters with a 320ms fade-and-rise; article→article and record→record navigation reads as continuous. Unsupported browsers navigate normally.
-- **Microinteractions** — 170–280ms border/underline transitions; text and surfaces switch immediately together to preserve contrast during theme changes, arrow nudges on arrow-links and back-links, a scale-and-underline treatment for nav current/hover state, and a 1–2% image scale inside project previews. Nothing translates whole layouts.
+- **Microinteractions** — 170–280ms border/underline transitions; text and surfaces switch immediately together to preserve contrast during theme changes, arrow nudges on arrow-links and back-links, a scale-and-underline treatment for nav current/hover state. Nothing translates whole layouts.
 - **Reduced motion** — `motion.css` disables all animations, transitions, and view transitions under `prefers-reduced-motion: reduce`, and the timeline feature entrance only runs when motion is preferred.
 
 ## Content workflow
 
-All content is Markdown or MDX under `src/content/` (writing, research, projects, credentials, notes), plus personal data in `src/data/profile.ts`. Schemas in `src/content.config.ts` are checked at build time, and `isPublished` keeps drafts and future-dated writing out of every public surface.
+All content is Markdown or MDX under `src/content/` (writing, research, credentials, notes), plus personal data in `src/data/profile.ts`. Schemas in `src/content.config.ts` are checked at build time, and `isPublished` keeps drafts and future-dated writing out of every public surface.
 
 To add an article:
 

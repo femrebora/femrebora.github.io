@@ -26,7 +26,6 @@ const writing = defineCollection({
       heroImage: image.optional(),
       canonicalURL: z.url().optional(),
       references: z.array(reference).default([]),
-      relatedProjects: z.array(z.string()).default([]),
     })
     .refine(
       (entry) => !entry.updatedDate || entry.updatedDate >= entry.publishedDate,
@@ -71,28 +70,6 @@ const research = defineCollection({
       .optional(),
   }),
 });
-const projects = defineCollection({
-  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/projects' }),
-  schema: z.object({
-    ...common,
-    category: z.string(),
-    year: z.string().optional(),
-    status: z.string().optional(),
-    role: z.string().optional(),
-    stack: z.array(z.string()).default([]),
-    image: image
-      .extend({
-        width: z.number().int().positive(),
-        height: z.number().int().positive(),
-        caption: z.string().optional(),
-      })
-      .optional(),
-    website: z.url().optional(),
-    repository: z.url().optional(),
-    order: z.number().default(0),
-    contribution: z.string().optional(),
-  }),
-});
 const credentials = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/credentials' }),
   schema: z.object({
@@ -125,4 +102,4 @@ const notes = defineCollection({
     }),
   ]),
 });
-export const collections = { writing, research, projects, credentials, notes };
+export const collections = { writing, research, credentials, notes };

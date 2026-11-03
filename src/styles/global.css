@@ -9,7 +9,7 @@
    prose.css        long-form article reading
    motion.css       view transitions, microinteractions, reduced motion
    print.css        print targets (CV, articles)
-   components/      header, home, writing, work, about, credentials, cv
+   components/      header, home, writing, about, credentials, cv
 
    Component-scoped styles live beside their components (e.g. GenomeTrack). */
 
@@ -23,7 +23,6 @@
 @import './components/header.css';
 @import './components/home.css';
 @import './components/writing.css';
-@import './components/work.css';
 @import './components/about.css';
 @import './components/credentials.css';
 @import './components/cv.css';

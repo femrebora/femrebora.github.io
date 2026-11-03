@@ -2,15 +2,15 @@ export const profile = {
   name: 'F. Emre Bora',
   fullName: 'Furkan Emre Bora',
   fields: 'Genetics · Bioinformatics · Computational Biology',
-  tagline: 'Bioinformatics · Computational biology',
+  tagline: 'Bioinformatics engineer · Co-founder at Phegenix',
   description:
-    'Research and writing in genetics, bioinformatics, computational biology, and scientific software.',
+    'F. Emre Bora, co-founder and bioinformatics engineer at Phegenix. Writing on genetics, genomics, computational biology, and scientific software.',
   introduction:
-    'I work with genomic data and build tools for research and clinical genomics.',
+    'I am a co-founder and bioinformatics engineer at Phegenix, with a background in genomic data analysis and tools for research and clinical genomics.',
   writingIntroduction:
-    'A place for notes and essays on biology, computation, and the practice of research.',
+    'Co-founder and bioinformatics engineer at Phegenix. I write about biology, computation, and the practice of research.',
   biography: [
-    'I work as a Bioinformatician at Ecegen Genetic Diseases Assessment Center, supporting NGS analysis, variant interpretation, and reproducible Linux-based genomic workflows.',
+    'I am a co-founder and bioinformatics engineer at Phegenix. Previously, I worked as a Bioinformatician at Ecegen Genetic Diseases Assessment Center, supporting NGS analysis, variant interpretation, and reproducible Linux-based genomic workflows.',
     'I completed my MSc in Biotechnology at Bezmialem Vakif University in July 2026. In Cingoz Lab, my graduate research investigated TRAIL resistance in glioblastoma through pooled CRISPR/Cas9 screening, candidate gene prioritization, and integration of transcriptomic and metabolomic data.',
     'My background also includes bioinformatics and genetics at Kadir Has University, an Erasmus exchange at Universidad de A Coruña, computational drug design, and experimental molecular biology.',
   ],
@@ -68,19 +68,32 @@ export interface TimelineEntry {
   href?: string;
 }
 
-// Source: owner-supplied CV, updated September 2026. Exchange study is not a separate degree.
+// Source: owner-supplied CV and subsequent owner updates. Exchange study is not a separate degree.
 export const experience: TimelineEntry[] = [
+  {
+    id: 'phegenix',
+    short: 'Phegenix',
+    start: '2026-10',
+    track: 'work',
+    label: 'Bioinformatics engineering',
+    title: 'Co-Founder / Bioinformatics Engineer',
+    institution: 'Phegenix',
+    period: 'Oct 2026 to present',
+    description:
+      'Co-founded Phegenix, where I work as a bioinformatics engineer.',
+  },
   {
     id: 'ecegen',
     short: 'Ecegen',
-    start: '2026-01',
+    start: '2026-03',
+    end: '2026-10',
     track: 'work',
     label: 'Clinical bioinformatics',
     title: 'Bioinformatician',
     institution: 'Ecegen Genetic Diseases Assessment Center',
-    period: 'Jan 2026 to present',
+    period: 'Mar 2026 to Oct 2026',
     description:
-      'Genomic data analysis and variant interpretation for clinical and research-oriented genetic testing. NGS quality control, alignment, annotation, filtering, and prioritization, alongside reproducible Linux workflows and pipeline automation.',
+      'Analyzed genomic data and interpreted variants for clinical and research-oriented genetic testing. Supported NGS quality control, alignment, annotation, filtering, and prioritization, alongside reproducible Linux workflows and pipeline automation.',
   },
   {
     id: 'graduate-research',
@@ -124,6 +137,9 @@ export const experience: TimelineEntry[] = [
       'Scientific literature review related to pharmaceutical research and therapeutic discovery, with exposure to research, regulatory, development, and testing workflows.',
   },
 ];
+export const currentRole = experience.find(
+  (entry) => entry.track === 'work' && !entry.end,
+);
 export const education: TimelineEntry[] = [
   {
     id: 'msc',

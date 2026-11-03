@@ -81,8 +81,6 @@ const routes = [
   '/',
   '/research/',
   '/research/trail-resistance/',
-  '/work/',
-  '/work/ecegen/',
   '/about/',
   '/cv/',
   '/credentials/',
@@ -260,7 +258,7 @@ test('the mobile menu opens with 44px targets and never overflows', async ({
     ).toBe(true);
     await page.locator('.site-menu > summary').click();
     const menuLinks = page.locator('.site-menu nav a');
-    await expect(menuLinks).toHaveCount(5);
+    await expect(menuLinks).toHaveCount(4);
     for (const link of await menuLinks.all()) {
       await expect(link).toBeVisible();
       const box = (await link.boundingBox())!;
@@ -283,7 +281,7 @@ test('pages mark the current section and the About timeline links features to re
 
   await page.goto('/about/');
   const features = page.locator('.track-feature');
-  await expect(features).toHaveCount(7);
+  await expect(features).toHaveCount(8);
   const feature = page.locator('.track-feature[data-entry="msc"]');
   await feature.hover();
   await expect(page.locator('#msc')).toHaveClass(/is-active/);
@@ -299,7 +297,7 @@ test('supplied images load at their intrinsic proportions on every page', async 
   page,
 }) => {
   await page.setViewportSize({ width: 375, height: 812 });
-  for (const route of ['/', '/work/ecegen/', '/about/']) {
+  for (const route of ['/', '/about/']) {
     await page.goto(route);
     await loadImages(page);
     for (const image of await page.locator('main img').all()) {
@@ -329,8 +327,6 @@ test('capture the production design for visual review', async ({ page }) => {
     ['/', 'home'],
     ['/research/', 'research'],
     ['/research/trail-resistance/', 'trail-resistance'],
-    ['/work/', 'work'],
-    ['/work/ecegen/', 'ecegen'],
     ['/about/', 'about'],
     ['/cv/', 'cv'],
     ['/credentials/', 'credentials'],
@@ -459,7 +455,7 @@ test('writing filters show matching articles and recover from an empty result', 
   await expect(page.locator('.post-list > li:visible')).toHaveCount(7);
 });
 
-test('the homepage contains writing only; professional navigation, CV, and ECEGEN pages stay available', async ({
+test('the homepage contains writing only; navigation omits Work and the CV stays available', async ({
   page,
 }) => {
   await page.goto('/');
@@ -477,7 +473,6 @@ test('the homepage contains writing only; professional navigation, CV, and ECEGE
   );
   for (const [name, href] of [
     ['Research', '/research/'],
-    ['Work', '/work/'],
     ['About', '/about/'],
   ]) {
     await expect(
@@ -487,6 +482,15 @@ test('the homepage contains writing only; professional navigation, CV, and ECEGE
     ).toHaveAttribute('href', href);
   }
   await expect(page.locator('main')).not.toContainText(/credentials/i);
+  await expect(page.locator('.masthead a[href^="/work/"]')).toHaveCount(0);
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.locator('.site-menu summary').click();
+  await expect(page.locator('.site-menu nav a')).toHaveText([
+    'Writing',
+    'Research',
+    'About',
+    'CV',
+  ]);
 
   await page.goto('/cv/');
   const pdf = page.getByRole('link', { name: 'Download CV (PDF)' });
@@ -503,20 +507,6 @@ test('the homepage contains writing only; professional navigation, CV, and ECEGE
   await expect(page.locator('.masthead')).toBeHidden();
   await expect(page.getByRole('heading', { name: 'Education' })).toBeVisible();
   await page.emulateMedia({ media: 'screen' });
-
-  await page.goto('/work/ecegen/');
-  await expect(page.locator('main')).not.toContainText('Source record');
-  await expect(page.locator('main')).not.toContainText('49793de');
-  await expect(page.locator('main')).not.toContainText(
-    'does not imply a specific job title',
-  );
-  await expect(
-    page.getByRole('link', { name: 'Visit website' }),
-  ).toHaveAttribute('href', 'https://www.ecegen.com/');
-  await expect(page.getByRole('link', { name: 'Source code' })).toHaveAttribute(
-    'href',
-    'https://github.com/ECEGEN/website',
-  );
 });
 
 test('the homepage shows at most four posts and does not repeat the featured one', async ({
