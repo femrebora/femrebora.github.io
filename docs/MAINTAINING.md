@@ -35,6 +35,14 @@ npm run test:browser
 
 The browser command runs isolated fixture builds before Playwright. Test articles stay outside `src/content` and production `dist`; screenshots and fixture output are ignored under `test-results/`. It covers zero, one, and multiple posts at 360, 768, and 1440px in both themes, including search, topics, code copying, tables, and reading without JavaScript. Do not upload `test-results/`. To serve the verified production output locally, run `npm run preview -- --host 127.0.0.1`.
 
+### Article comments
+
+Article pages include a Comments section using [Utterances](https://utteranc.es/), with one GitHub issue per article pathname in `femrebora/femrebora.github.io`. The widget loads only when a reader selects **Load comments**, follows the site's theme, and includes a GitHub discussion search link that also works without JavaScript. Readers need a GitHub account to post.
+
+Before comments can accept posts, install the [Utterances GitHub app](https://github.com/apps/utterances) on **only this repository**, and confirm that the repository is public with Issues enabled. This account installation has not been performed as part of the source changes. No issue is created until a reader posts their first comment. Keep article filenames stable so discussions remain associated with their articles. Moderate comments through GitHub Issues.
+
+The first article, `src/content/mywritings/what-should-i-learn-next.md`, is titled "Is bioinformatics still worth learning in the age of AI?" and was approved for publication on 2 December 2026. It brings together the author’s learning doubts, experience building Phegenix with a friend, and the perspective by Goh and colleagues.
+
 ### Social preview source
 
 The editable card is `assets/social-card.svg`; keep its address at `femrebora.com`. Re-render `public/social-card.png` with the existing transitive `sharp` dependency (no new package needed):

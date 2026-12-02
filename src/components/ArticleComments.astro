@@ -1,0 +1,107 @@
+---
+const repository = 'femrebora/femrebora.github.io';
+const query = new URLSearchParams({
+  q: `is:issue in:title "${Astro.url.pathname}"`,
+});
+const discussionURL = `https://github.com/${repository}/issues?${query}`;
+---
+
+<section class="article-comments" aria-labelledby="comments-heading">
+  <h2 id="comments-heading">Comments</h2>
+  <p>Share a question or your experience. Sign in with GitHub to comment.</p>
+  <button type="button" data-load-comments hidden>
+    Load comments
+  </button>
+  <p class="comments-status" role="status"></p>
+  <div data-comments-widget data-repository={repository}></div>
+  <a href={discussionURL}>View this discussion on GitHub</a>
+</section>
+
+<script>
+  const section = document.querySelector<HTMLElement>('.article-comments');
+  const button = section?.querySelector<HTMLButtonElement>(
+    '[data-load-comments]',
+  );
+  const widget = section?.querySelector<HTMLElement>('[data-comments-widget]');
+  const status = section?.querySelector<HTMLElement>('[role="status"]');
+
+  if (button && widget && status) {
+    button.hidden = false;
+    const theme = () =>
+      document.documentElement.dataset.theme === 'dark'
+        ? 'github-dark'
+        : 'github-light';
+
+    button.addEventListener('click', () => {
+      button.disabled = true;
+      status.textContent = 'Loading comments…';
+      const script = document.createElement('script');
+      script.src = 'https://utteranc.es/client.js';
+      script.setAttribute('repo', widget.dataset.repository!);
+      script.setAttribute('issue-term', 'pathname');
+      script.setAttribute('theme', theme());
+      script.crossOrigin = 'anonymous';
+      script.async = true;
+      script.onload = () => {
+        button.hidden = true;
+        status.textContent = '';
+      };
+      script.onerror = () => {
+        script.remove();
+        button.disabled = false;
+        status.textContent =
+          'Comments could not load. Try again or view the discussion on GitHub.';
+      };
+      widget.append(script);
+    });
+
+    new MutationObserver(() => {
+      widget
+        .querySelector<HTMLIFrameElement>('.utterances-frame')
+        ?.contentWindow?.postMessage(
+          { type: 'set-theme', theme: theme() },
+          'https://utteranc.es',
+        );
+    }).observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['data-theme'],
+    });
+  }
+</script>
+
+<style>
+  .article-comments {
+    border-top: 1px solid var(--rule);
+    margin-top: var(--space-lg);
+    padding-top: var(--space-md);
+  }
+
+  h2 {
+    font-family: var(--font-display);
+  }
+
+  p {
+    color: var(--ink-soft);
+    margin-block: var(--space-sm);
+  }
+
+  button {
+    min-height: var(--tap);
+    padding: var(--space-xs) var(--space-sm);
+    border: 1px solid var(--rule-strong);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--ink);
+    cursor: pointer;
+  }
+
+  .comments-status:empty {
+    display: none;
+  }
+
+  @media print {
+    .article-comments {
+      display: none;
+    }
+  }
+</style>

@@ -439,6 +439,51 @@ test('long-form Markdown and MDX remain readable and accessible in both themes',
   ).toBeVisible();
 });
 
+test('article comments load on request and can retry a failed request', async ({
+  page,
+}) => {
+  await routeFixture(page);
+  let requests = 0;
+  await page.route('https://utteranc.es/client.js', async (route) => {
+    requests++;
+    if (requests === 1) {
+      await route.abort();
+      return;
+    }
+    await route.fulfill({
+      contentType: 'application/javascript',
+      body: `const frame = document.createElement('iframe');
+        frame.className = 'utterances-frame';
+        frame.title = 'Comments';
+        document.currentScript.parentElement.append(frame);`,
+    });
+  });
+  await page.goto('http://content.test/blog/qa-formatting/');
+  const comments = page.getByRole('region', { name: 'Comments', exact: true });
+  const button = comments.getByRole('button', { name: 'Load comments' });
+  await expect(button).toBeVisible();
+  expect(requests).toBe(0);
+  await expect(comments.getByRole('link')).toHaveAttribute(
+    'href',
+    /github\.com\/femrebora\/femrebora\.github\.io\/issues\?.*qa-formatting/,
+  );
+  await button.click();
+  await expect(comments.getByRole('status')).toContainText(
+    'Comments could not load',
+  );
+  await expect(button).toBeEnabled();
+  await button.click();
+  await expect(button).toBeHidden();
+  await expect(comments.locator('iframe')).toBeVisible();
+  expect(requests).toBe(2);
+  const script = comments.locator(
+    'script[src="https://utteranc.es/client.js"]',
+  );
+  await expect(script).toHaveAttribute('issue-term', 'pathname');
+  await expect(script).toHaveAttribute('repo', 'femrebora/femrebora.github.io');
+  await expect(script).toHaveAttribute('theme', /github-(light|dark)/);
+});
+
 test('writing filters show matching articles and recover from an empty result', async ({
   page,
 }) => {

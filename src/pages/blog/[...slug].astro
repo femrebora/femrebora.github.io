@@ -3,6 +3,7 @@ import { render, type CollectionEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import BackLink from '../../components/BackLink.astro';
 import Icon from '../../components/Icon.astro';
+import ArticleComments from '../../components/ArticleComments.astro';
 import {
   getWriting,
   formatDate,
@@ -124,6 +125,7 @@ const relatedPosts = allPosts
             ))}
           </nav>
         )}
+        <ArticleComments />
         {relatedPosts.length > 0 && (
           <aside class="article-related">
             <h2>Related reading</h2>
