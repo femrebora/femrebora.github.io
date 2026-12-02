@@ -273,6 +273,30 @@
 .toc .label {
   margin-bottom: var(--space-sm);
 }
+.toc-details > summary {
+  list-style: none;
+}
+.toc-details > summary::-webkit-details-marker {
+  display: none;
+}
+@media (max-width: 920px) {
+  .toc-details > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: var(--tap);
+    margin-bottom: 0;
+    cursor: pointer;
+  }
+  .toc-details > summary::after {
+    content: '+';
+    font-size: 18px;
+    line-height: 1;
+  }
+  .toc-details[open] > summary::after {
+    content: '\2212';
+  }
+}
 .toc ol {
   list-style: none;
   padding: 0;

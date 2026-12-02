@@ -90,14 +90,16 @@ const relatedPosts = allPosts
       {toc.length >= 4 && (
         <aside class="detail-aside">
           <nav class="toc" aria-label="Table of contents">
-            <p class="label">On this page</p>
-            <ol>
-              {toc.map((heading) => (
-                <li class:list={{ 'toc-nested': heading.depth === 3 }}>
-                  <a href={`#${heading.slug}`}>{heading.text}</a>
-                </li>
-              ))}
-            </ol>
+            <details class="toc-details" open>
+              <summary class="label">On this page</summary>
+              <ol>
+                {toc.map((heading) => (
+                  <li class:list={{ 'toc-nested': heading.depth === 3 }}>
+                    <a href={`#${heading.slug}`}>{heading.text}</a>
+                  </li>
+                ))}
+              </ol>
+            </details>
           </nav>
         </aside>
       )}
@@ -160,6 +162,15 @@ const relatedPosts = allPosts
     </div>
   </div>
   <script>
+    // Progressive enhancement: on narrow screens the table of contents starts
+    // collapsed so the article text is not pushed below the first screen.
+    // Without JavaScript it stays open.
+    if (window.matchMedia('(max-width: 920px)').matches) {
+      document
+        .querySelector<HTMLDetailsElement>('.toc-details')
+        ?.removeAttribute('open');
+    }
+
     // Progressive enhancement: link each section heading. Headings keep their
     // ids (and the table of contents works) without this.
     for (const heading of document.querySelectorAll<HTMLElement>(
