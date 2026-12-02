@@ -500,7 +500,7 @@ test('writing filters show matching articles and recover from an empty result', 
   await expect(page.locator('.post-list > li:visible')).toHaveCount(7);
 });
 
-test('the homepage contains writing only; navigation omits Work and the CV stays available', async ({
+test('the homepage is writing first with one quiet About strip; navigation omits Work and the CV stays available', async ({
   page,
 }) => {
   await page.goto('/');
@@ -512,7 +512,7 @@ test('the homepage contains writing only; navigation omits Work and the CV stays
       .locator('.masthead .site-nav')
       .getByRole('link', { name: 'CV', exact: true }),
   ).toHaveAttribute('href', '/cv/');
-  await expect(page.locator('main h2')).toHaveText(['Writing']);
+  await expect(page.locator('main h2')).toHaveText(['Writing', 'About']);
   await expect(page.locator('main')).not.toContainText(
     /Selected research|Selected work|At the desk/,
   );
@@ -650,7 +650,11 @@ test('professional links stay visible with named icons and generous targets', as
   for (const width of [320, 360, 768, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/');
-    await expect(page.locator('a[href="/rss.xml"]')).toHaveCount(0);
+    // The only visible feed link lives in the homepage About strip.
+    await expect(page.locator('a[href="/rss.xml"]')).toHaveCount(1);
+    await expect(
+      page.getByRole('link', { name: 'Subscribe via RSS' }),
+    ).toBeVisible();
     const nav = page.getByRole('navigation', {
       name: 'Professional links',
     });

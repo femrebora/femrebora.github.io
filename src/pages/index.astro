@@ -34,5 +34,27 @@ const homePosts = selectHomepageWriting(articles);
         </section>
       )}
     </section>
+
+    <aside class="home-about" aria-labelledby="about-title">
+      <h2 id="about-title">About</h2>
+      <p>{profile.introduction}</p>
+      <ul class="home-about-links">
+        <li>
+          <a class="link-arrow" href="/about/">
+            More about me <Icon name="arrow-right" />
+          </a>
+        </li>
+        <li>
+          <a class="link-arrow" href={profile.cvPage}>
+            Read my CV <Icon name="arrow-right" />
+          </a>
+        </li>
+        <li>
+          <a class="link-arrow" href={profile.rss}>
+            Subscribe via RSS <Icon name="rss" />
+          </a>
+        </li>
+      </ul>
+    </aside>
   </div>
 </BaseLayout>
