@@ -45,7 +45,12 @@ const relatedPosts = allPosts
   title={entry.data.title}
   description={entry.data.description}
   canonicalURL={entry.data.canonicalURL}
-  image={entry.data.heroImage}
+  image={
+    entry.data.heroImage ?? {
+      src: `/og/${entry.id}.png`,
+      alt: `${entry.data.title}, an article by F. Emre Bora`,
+    }
+  }
   lang={entry.data.language}
   article={{
     published: entry.data.publishedDate,
